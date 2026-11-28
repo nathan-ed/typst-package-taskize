@@ -603,6 +603,11 @@ MIT License - see LICENSE file for details.
 
 All notable changes to taskize are documented here.
 
+### [Unreleased]
+
+#### Fixed
+- **`above` and `below` were ignored with `columns: "auto-fit"` and inside a wrap zone.** Those two layouts are built inside `layout(...)`, which is a block of its own: the spacing was set on a block inside it, where it does not count, and the default block spacing (1.2em) applied instead of `above`/`below` (0.5em by default, or the value given to `tasks-setup`). They now apply in every layout. A list after a sentence, or before the next paragraph, sits closer than before with `"auto-fit"`, the same as with a fixed column count. In exercise-bank with `qr-position: "tasks"`, the blank line that appeared between the instruction sentence and the list is gone.
+
 ### [0.2.12] - 2026-11-17
 
 #### Fixed

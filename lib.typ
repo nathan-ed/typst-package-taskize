@@ -1293,7 +1293,9 @@
     // it would reorder the numbering).
     let zone-w = zone.width.to-absolute()
     let zone-h = zone.height.to-absolute()
-    layout(size => {
+    // `layout` is a block of its own: `above`/`below` go on a block around it,
+    // or the default block spacing replaces them.
+    block(width: 100%, above: above-spacing, below: below-spacing, layout(size => {
       let narrow = calc.max(size.width - zone-w, size.width * 0.35)
       let cols = if _is-auto-fit-columns(requested-cols) {
         _auto-fit(
@@ -1313,7 +1315,7 @@
       }
       k = calc.min(k, n)
       let first-height = measure-first(k)
-      block(width: 100%, above: above-spacing, below: below-spacing, {
+      block(width: 100%, {
         box(width: narrow, render-split(task-items.slice(0, k), cols, start-num, 0pt, 0pt))
         if k < n {
           v(row-gut)
@@ -1323,13 +1325,14 @@
           v(zone-h - first-height)
         }
       })
-    })
+    }))
     // Consumed: a later #tasks call must not flow around the same zone
     taskize-wrap-zone.update(none)
   } else if task-items.len() > 0 {
     if _is-auto-fit-columns(requested-cols) {
       assert(fit-mode in ("fill", "uniform"), message: "auto-fit-mode must be \"fill\" or \"uniform\"")
-      layout(size => {
+      // see the wrap-zone branch: the spacing goes on a block around `layout`
+      block(width: 100%, above: above-spacing, below: below-spacing, layout(size => {
         let fit = _auto-fit(
           task-items, max-cols, fmt, col-gut, lbl-width, lbl-weight,
           indent-after, blk-indent, start-num, fit-mode, fit-tolerance, size.width,
@@ -1346,11 +1349,11 @@
         render-tasks-grid(
           render-items, cols, fmt, col-gut, row-gut,
           lbl-width, lbl-align, lbl-baseline, lbl-weight, indent-after,
-          blk-indent, above-spacing, below-spacing,
+          blk-indent, 0pt, 0pt,
           flow-dir, start-num,
           adaptive-rows: adaptive-rows,
         )
-      })
+      }))
     } else {
       render-tasks-grid(
         task-items, requested-cols, fmt, col-gut, row-gut,

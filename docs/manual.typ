@@ -67,7 +67,7 @@
   #v(1cm)
   #text(size: 11pt)[
     A compact list layout for exercises and multiple-choice questions\
-    Version 0.2.8\
+    Version 0.2.12\
     Nathan Scheinmann
   ]
 ]
