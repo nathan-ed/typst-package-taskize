@@ -1,4 +1,4 @@
-#import "@preview/taskize:0.2.12": tasks, tasks2, tasks3, tasks4, tasks-reset, tasks-setup, taskize-wrap-zone
+#import "@preview/taskize:0.2.13": tasks, tasks2, tasks3, tasks4, tasks-reset, tasks-setup, taskize-wrap-zone
 
 // =============================================================================
 // DOCUMENT SETUP
@@ -67,7 +67,7 @@
   #v(1cm)
   #text(size: 11pt)[
     A compact list layout for exercises and multiple-choice questions\
-    Version 0.2.12\
+    Version 0.2.13\
     Nathan Scheinmann
   ]
 ]
@@ -106,7 +106,7 @@
 Import the package in your Typst document:
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 ```
 
 == Quick Start

@@ -1,6 +1,6 @@
 # taskize
 
-[![taskize on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.2.12-239dad?labelColor=eee)](https://typst.app/universe/package/taskize)
+[![taskize on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.2.13-239dad?labelColor=eee)](https://typst.app/universe/package/taskize)
 [![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-taskize/blob/daa55b66f93aa21f59bfa0268e8aba8f45adc26d/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
@@ -42,7 +42,7 @@ A full manual is available as a [PDF](https://github.com/nathan-ed/typst-package
 ## Quick Start
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks[
   + First item
@@ -57,7 +57,7 @@ A full manual is available as a [PDF](https://github.com/nathan-ed/typst-package
 ### Simple Two-Column Layout
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks[
   + $2 + 3 = ?$
@@ -70,7 +70,7 @@ A full manual is available as a [PDF](https://github.com/nathan-ed/typst-package
 ### Three-Column Layout
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: 3)[
   + Option A
@@ -87,7 +87,7 @@ A full manual is available as a [PDF](https://github.com/nathan-ed/typst-package
 Use `columns: "auto-fit"` to choose the largest column count that does not make any item wrap or overflow compared with a one-column layout. Limit the search with `max-columns`.
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: "auto-fit", max-columns: 4)[
   + Medium length task with detail
@@ -127,7 +127,7 @@ document full of figures compiles faster with the former.
 ### Shorthand Functions
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks2, tasks3, tasks4
+#import "@preview/taskize:0.2.13": tasks2, tasks3, tasks4
 
 // Two columns
 #tasks2[
@@ -156,7 +156,7 @@ document full of figures compiles faster with the former.
 ### Built-in Formats
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 // Lowercase letters with parenthesis (default)
 #tasks(label: "a)")[+ One  + Two  + Three]
@@ -189,7 +189,7 @@ document full of figures compiles faster with the former.
 ### Custom Label Function
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 // Custom emoji labels
 #tasks(label: n => "Q" + str(n) + ":")[
@@ -206,7 +206,7 @@ document full of figures compiles faster with the former.
 Items fill rows first: `a b | c d | e f`
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: 2, flow: "horizontal")[
   + a
@@ -227,7 +227,7 @@ Items fill rows first: `a b | c d | e f`
 Items fill columns first: `a c e | b d f`
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: 2, flow: "vertical")[
   + a
@@ -246,7 +246,7 @@ Items fill columns first: `a c e | b d f`
 ## Resuming Numbering
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks, tasks-reset
+#import "@preview/taskize:0.2.13": tasks, tasks-reset
 
 #tasks[
   + First
@@ -275,7 +275,7 @@ Some text between task blocks...
 ## Starting from a Specific Number
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(start: 5)[
   + This is item 5
@@ -289,7 +289,7 @@ Some text between task blocks...
 Set defaults for all tasks in your document:
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks, tasks-setup
+#import "@preview/taskize:0.2.13": tasks, tasks-setup
 
 // Configure global defaults
 #tasks-setup(
@@ -320,7 +320,7 @@ Set defaults for all tasks in your document:
 Control the vertical alignment of labels relative to content:
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 // Center alignment (default)
 #tasks(label-baseline: "center")[
@@ -347,7 +347,7 @@ Control the vertical alignment of labels relative to content:
 Make labels stand out by using bold weight:
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 // Bold labels for emphasis
 #tasks(label-weight: "bold")[
@@ -368,7 +368,7 @@ Make labels stand out by using bold weight:
 Items can span multiple columns using the `+()` or `+(N)` syntax (no space after `+`). This is similar to LaTeX's `\task*` command:
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: 3)[
   + Short
@@ -409,7 +409,7 @@ Room to write in, under each task — the lines fill the column they land
 in, so they follow the layout instead of a fixed width.
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 #tasks(columns: 2, answer-lines: 2)[
   + Calculate $2 + 2$
@@ -509,7 +509,7 @@ outside the `tasks` call if it should not get one.
 ### Math Exercise Sheet
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 = Algebra Practice
 
@@ -535,7 +535,7 @@ Solve for $x$:
 ### Multiple Choice Questions
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 *Question 1:* What is the capital of France?
 
@@ -559,7 +559,7 @@ Solve for $x$:
 ### Vocabulary List
 
 ```typst
-#import "@preview/taskize:0.2.12": tasks
+#import "@preview/taskize:0.2.13": tasks
 
 = French Vocabulary
 
@@ -603,7 +603,7 @@ MIT License - see LICENSE file for details.
 
 All notable changes to taskize are documented here.
 
-### [Unreleased]
+### [0.2.13] - 2026-11-28
 
 #### Fixed
 - **`above` and `below` were ignored with `columns: "auto-fit"` and inside a wrap zone.** Those two layouts are built inside `layout(...)`, which is a block of its own: the spacing was set on a block inside it, where it does not count, and the default block spacing (1.2em) applied instead of `above`/`below` (0.5em by default, or the value given to `tasks-setup`). They now apply in every layout. A list after a sentence, or before the next paragraph, sits closer than before with `"auto-fit"`, the same as with a fixed column count. In exercise-bank with `qr-position: "tasks"`, the blank line that appeared between the instruction sentence and the list is gone.
